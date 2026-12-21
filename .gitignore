@@ -1,0 +1,11 @@
+.DS_Store
+build/
+*.ipa
+Payload/
+CloudBridge.xcodeproj/
+__pycache__/
+*.pyc
+.env
+backend/data/
+run/
+.henge-output.txt
