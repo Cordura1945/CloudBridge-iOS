@@ -1,0 +1,15 @@
+# Automatic HTTPS (Let's Encrypt). CB_DOMAIN is e.g. 203-0-113-7.sslip.io
+{$CB_DOMAIN} {
+	encode gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+	@api path /api/*
+	handle @api {
+		reverse_proxy api:8787
+	}
+	handle {
+		respond 404
+	}
+}

@@ -1,0 +1,18 @@
+{
+  "name": "CloudBridge",
+  "bundle_id": "app.cloudbridge.ios",
+  "version": "0.1.0",
+  "min_ios": "17.0",
+  "sources": ["ios/**/*.swift"],
+  "frameworks": ["SwiftUI", "Security", "CryptoKit", "BackgroundTasks", "UserNotifications"],
+  "icon": "ios/Resources/AppIcon.png",
+  "info": {
+    "CFBundleDisplayName": "CloudBridge",
+    "CFBundleDevelopmentRegion": "de",
+    "CFBundleVersion": "1",
+    "UILaunchScreen": {},
+    "UIBackgroundModes": ["fetch"],
+    "BGTaskSchedulerPermittedIdentifiers": ["app.cloudbridge.refresh"],
+    "ITSAppUsesNonExemptEncryption": false
+  }
+}

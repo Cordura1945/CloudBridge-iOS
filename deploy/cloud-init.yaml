@@ -1,0 +1,35 @@
+#cloud-config
+# CloudBridge server setup for Ubuntu 24.04 (paste as "Cloud config" / "User data").
+# The CloudBridge app (Einstellungen → Server einrichten) fills in the three ###
+# values automatically. The API token itself never appears here: the server only
+# receives its SHA-256 hash. Setup takes about 5–10 minutes after the server boots.
+package_update: true
+packages: [docker.io, docker-compose-v2, git, ufw, unattended-upgrades]
+
+write_files:
+  - path: /root/cb-setup.sh
+    permissions: "0700"
+    content: |
+      #!/bin/bash
+      set -euo pipefail
+      TOKEN_HASH="###TOKEN_HASH###"
+      GH_TOKEN="###GITHUB_READONLY_TOKEN###"
+      GH_REPO="###GITHUB_REPO###"
+      IP=$(curl -fsS https://api.ipify.org || hostname -I | awk '{print $1}')
+      DOMAIN="$(echo "$IP" | tr . -).sslip.io"
+      ufw default deny incoming
+      ufw allow 22/tcp && ufw allow 80/tcp && ufw allow 443/tcp
+      ufw --force enable
+      git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/${GH_REPO}.git" /opt/cloudbridge
+      git -C /opt/cloudbridge remote set-url origin "https://github.com/${GH_REPO}.git"
+      cd /opt/cloudbridge/backend
+      cp .env.example .env
+      sed -i "s/^CB_DOMAIN=.*/CB_DOMAIN=${DOMAIN}/" .env
+      docker compose build
+      docker compose run --rm api set-token-hash "${TOKEN_HASH}"
+      docker compose up -d
+      echo "CloudBridge bereit: https://${DOMAIN}" > /root/cloudbridge.txt
+      rm -f /root/cb-setup.sh
+
+runcmd:
+  - [bash, /root/cb-setup.sh]

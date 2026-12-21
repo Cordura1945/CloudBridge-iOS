@@ -1,0 +1,29 @@
+services:
+  api:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - cbdata:/data
+    networks: [internal]
+    # Not published: only Caddy can reach the API.
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+    networks: [internal]
+    depends_on: [api]
+
+volumes:
+  cbdata:
+  caddydata:
+
+networks:
+  internal:
