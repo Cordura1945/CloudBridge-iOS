@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0 (Build 2) – 2026-12-21
+
+- Server einrichten: Der GitHub-Token ist nur noch bei einem privaten Repository nötig. Öffentliche Repositories klont der Server ohne Token.
+
 ## 0.1.0 – 2026-12-21
 
 Erste Version: iCloud Fotos → Proton Drive.

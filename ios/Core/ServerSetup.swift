@@ -58,7 +58,9 @@ enum ServerSetup {
           ufw default deny incoming
           ufw allow 22/tcp && ufw allow 80/tcp && ufw allow 443/tcp
           ufw --force enable
-          git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/${GH_REPO}.git" /opt/cloudbridge
+          # Token only for a private repository; public ones are cloned without it.
+          if [ -n "${GH_TOKEN}" ]; then SRC="https://x-access-token:${GH_TOKEN}@github.com/${GH_REPO}.git"; else SRC="https://github.com/${GH_REPO}.git"; fi
+          git clone --depth 1 "${SRC}" /opt/cloudbridge
           git -C /opt/cloudbridge remote set-url origin "https://github.com/${GH_REPO}.git"
           cd /opt/cloudbridge/backend
           cp .env.example .env

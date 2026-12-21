@@ -13,10 +13,10 @@ Empfohlen: kleiner Linux-Server, mind. 2 GB RAM und 40 GB Festplatte, Ubuntu 24.
 
 1. Server beim Anbieter anlegen, aber **noch nicht** auf „Erstellen“ tippen.
 2. In der App: **Neuen Server einrichten**.
-3. Auf github.com einen *Fine-grained personal access token* anlegen. Nur das Repository `CloudBridge-iOS`, Berechtigung *Contents: Read-only*, Ablauf 7 Tage. Den Token in der App eintragen.
+3. Nur wenn das Repository privat ist: Auf github.com einen *Fine-grained personal access token* anlegen. Nur das Repository `CloudBridge-iOS`, Berechtigung *Contents: Read-only*, Ablauf 7 Tage. Den Token in der App eintragen. Bei einem öffentlichen Repository bleibt das Feld leer.
 4. **Cloud-Config kopieren** und beim Anbieter unter „Cloud config“ / „User data“ einfügen. Dann den Server erstellen.
 5. Nach ca. 10 Minuten die IPv4-Adresse in der App eingeben und **Verbindung prüfen**.
-6. Den GitHub-Token danach auf github.com löschen. Er wird nur einmal zum Herunterladen gebraucht.
+6. Falls du einen GitHub-Token verwendet hast: danach auf github.com löschen. Er wird nur einmal zum Herunterladen gebraucht.
 
 Die App erzeugt das API-Token selbst und speichert es in der Keychain. Der Server erhält nur den SHA-256-Hash. HTTPS kommt automatisch von Let's Encrypt über `<IP-mit-Bindestrichen>.sslip.io`.
 

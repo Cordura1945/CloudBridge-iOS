@@ -136,12 +136,12 @@ struct ServerSetupView: View {
             Form {
                 Section {
                     step(1, "Server anlegen", "Bei einem Cloud-Anbieter (z. B. Hetzner, Oracle Free Tier) einen Server mit Ubuntu 24.04 erstellen. Mindestens 2 GB RAM und 40 GB Festplatte.")
-                    step(2, "Lesezugriff auf GitHub", "Auf github.com ein Fine-grained Token anlegen: nur Repository CloudBridge-iOS, Berechtigung Contents: Read-only, Ablauf 7 Tage.")
+                    step(2, "Lesezugriff auf GitHub", "Nur nötig, wenn das Repository privat ist: auf github.com ein Fine-grained Token anlegen, nur Repository CloudBridge-iOS, Berechtigung Contents: Read-only, Ablauf 7 Tage. Bei einem öffentlichen Repository das Feld leer lassen.")
                 }
                 Section("GitHub") {
                     TextField("Repository (Benutzer/Name)", text: $repo)
                         .textInputAutocapitalization(.never).autocorrectionDisabled()
-                    SecureField("Read-only Token", text: $githubToken)
+                    SecureField("Read-only Token (nur bei privatem Repo)", text: $githubToken)
                         .textInputAutocapitalization(.never).autocorrectionDisabled()
                 }
                 Section {
@@ -150,14 +150,15 @@ struct ServerSetupView: View {
                         Keychain.set(token, for: ServerSetup.pendingTokenKey)
                         UIPasteboard.general.setItems(
                             [["public.utf8-plain-text": ServerSetup.cloudInit(tokenHash: ServerSetup.sha256Hex(token),
-                                                                               githubToken: githubToken, repo: repo)]],
+                                                                               githubToken: githubToken.trimmingCharacters(in: .whitespacesAndNewlines),
+                                                                               repo: repo.trimmingCharacters(in: .whitespacesAndNewlines))]],
                             options: [.expirationDate: Date().addingTimeInterval(600), .localOnly: true])
                         withAnimation { copied = true }
                     } label: {
                         Label(copied ? "Kopiert (10 Min. gültig)" : "Cloud-Config kopieren",
                               systemImage: copied ? "checkmark" : "doc.on.doc")
                     }
-                    .disabled(githubToken.isEmpty || repo.isEmpty)
+                    .disabled(repo.isEmpty)
                 } footer: {
                     Text("Enthält nur den Hash deines App-Tokens. Das Token selbst bleibt auf diesem iPhone.")
                 }
