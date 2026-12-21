@@ -6,6 +6,10 @@ on:
     paths: ["ios/**", "project.yml", "tools/make_icon.py", ".github/workflows/ios.yml"]
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 

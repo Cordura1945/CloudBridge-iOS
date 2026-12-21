@@ -38,6 +38,6 @@
 
 ## Nächste Schritte
 
-1. GitHub-Repository anlegen und Code hochladen. Das braucht deine Freigabe, weil die GitHub-Verbindung keine Repositories anlegen darf.
+1. ~~GitHub-Repository anlegen und Code hochladen.~~ Erledigt: https://github.com/Cordura1945/CloudBridge-iOS (öffentlich, weil Actions bei privaten Repos wegen eines Abrechnungsproblems im Konto blockiert waren).
 2. IPA bauen: Henge nach einem Neustart erneut versuchen oder die IPA über GitHub Actions bauen.
 3. Server anlegen. Die Kosten gibst du frei. Danach Konten verbinden, Testtransfer, Prüfung, Freigabe, Gesamttransfer, Abschlussbericht.
