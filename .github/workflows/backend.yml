@@ -1,0 +1,38 @@
+name: Backend – Tests & Docker
+
+on:
+  push:
+    branches: [main]
+    paths: ["backend/**", ".github/workflows/backend.yml"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit- und Integrationstests (synthetische Dateien)
+        working-directory: backend
+        run: python -W ignore -m unittest discover -s tests -v
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Image bauen (prüft icloudpd, rclone, Proton-CLI-Prüfsumme)
+        working-directory: backend
+        run: docker build -t cloudbridge-backend .
+      - name: Werkzeuge im Image prüfen
+        run: |
+          docker run --rm --entrypoint icloudpd cloudbridge-backend --version
+          docker run --rm --entrypoint rclone cloudbridge-backend version
+          docker run --rm --entrypoint proton-drive cloudbridge-backend version
