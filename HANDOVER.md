@@ -17,7 +17,7 @@
 
 ## Fertig, aber nicht getestet
 
-- **iOS-App** (SwiftUI): Der Code ist vollständig, wurde aber noch **nicht kompiliert**. Der Swift-Compiler in Henge brach mit „executable region is full“ ab, also mit einem Problem der Umgebung, nicht des Codes. Alternativ baut der GitHub-Actions-Workflow `ios.yml` die IPA.
+- **iOS-App** (SwiftUI): Der Code ist vollständig, kompiliert seit dem 21.12.2026 fehlerfrei über GitHub Actions, wurde aber noch **nicht auf dem Gerät getestet**. Der Swift-Compiler in Henge brach mit „executable region is full“ ab, also mit einem Problem der Umgebung, nicht des Codes. Alternativ baut der GitHub-Actions-Workflow `ios.yml` die IPA.
 - **Docker-Image**: wird vom Workflow `backend.yml` gebaut und geprüft. Lokal ging das nicht, weil kein Docker vorhanden ist.
 - **Anbindung an icloudpd und die Proton CLI**: Die Kommandozeilen-Optionen stammen aus der offiziellen Dokumentation. Erkennung der Eingabeaufforderungen, JSON-Format der Proton-Auflistung und Ordneranlage in Proton können erst mit echten Konten geprüft werden.
 
@@ -39,5 +39,5 @@
 ## Nächste Schritte
 
 1. ~~GitHub-Repository anlegen und Code hochladen.~~ Erledigt: https://github.com/Cordura1945/CloudBridge-iOS (öffentlich, weil Actions bei privaten Repos wegen eines Abrechnungsproblems im Konto blockiert waren).
-2. IPA bauen: Henge nach einem Neustart erneut versuchen oder die IPA über GitHub Actions bauen.
+2. ~~IPA bauen.~~ Erledigt am 21.12.2026 über GitHub Actions: iOS-Build und Backend-Tests mit Docker-Image sind grün. Die IPA liegt lokal unter `build/CloudBridge-unsigned.ipa` und bei jedem Lauf als Artifact. Noch offen: auf dem iPhone installieren und die Bedienung testen.
 3. Server anlegen. Die Kosten gibst du frei. Danach Konten verbinden, Testtransfer, Prüfung, Freigabe, Gesamttransfer, Abschlussbericht.
